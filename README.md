@@ -82,7 +82,7 @@ pnpm start
 | `src/bridge/server/` | 桌面入口、冷启动、通信与可信工具 |
 | `src/bridge/contracts/`、`src/bridge/preload/` | 公开通信契约及受限安全桥 |
 | `src/view/` | 当前桌面入口、Office 页面与共享展示组件 |
-| `ainative/docs/` | 01–04 概念设计、05 代码阅读设计及编码规范与 06 架构设计原则和工程结构规范 |
+| `ainative/docs/` | 01–04 概念设计、05 代码规范、06 架构规范与 07 AI 原生游戏团队及开发框架设计 |
 | `design/` | 产品目标、核心取舍、未落地设计和原型 |
 | `assets/` | 实际使用的品牌图像与生成摘要；运行规范由各业务源码模块维护 |
 | `legal/` | 随包分发的第三方许可和 NOTICE |
@@ -132,6 +132,7 @@ pnpm start
 4. [AI-Native 开发全流程设计方案](ainative/docs/04-AI-Native开发全流程设计方案.md)
 5. [代码阅读设计及编码规范](ainative/docs/05-代码阅读设计及编码规范.md)
 6. [架构设计原则和工程结构规范](ainative/docs/06-架构设计原则和工程结构规范.md)
+7. [AI 原生游戏团队与开发框架设计](ainative/docs/07-AI原生游戏团队与开发框架设计.md)
 
 `ainative/docs/` 不依赖项目设计或操作记录；项目设计与提交／Issue／PR 中的验证记录依据这些准则维护。
 

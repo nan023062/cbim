@@ -1,0 +1,11 @@
+{
+  "name": "官网",
+  "summary": "产品官网和下载页",
+  "kind": "画面",
+  "layer": "base",
+  "public": [
+    "**"
+  ],
+  "checkGap": "还没有官网 lint",
+  "mode": "improve"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "测试",
+  "summary": "单元、契约和集成测试及测试登记",
+  "kind": "测试",
+  "layer": "infra",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "src",
+      "why": "测试产品源码"
+    },
+    {
+      "on": "scripts",
+      "why": "测试工程脚本与检查器"
+    },
+    {
+      "on": "assets",
+      "why": "校验品牌资源"
+    },
+    {
+      "on": ".github",
+      "why": "校验 CI 工作流配置"
+    },
+    {
+      "on": "website",
+      "why": "校验官网发布信息"
+    },
+    {
+      "on": "services",
+      "why": "测试资源注册服务"
+    }
+  ],
+  "checkGap": "测试登记已有 pnpm check:test-modules，是否挂到本模块待架构师定",
+  "mode": "improve"
+}

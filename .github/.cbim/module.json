@@ -1,0 +1,17 @@
+{
+  "name": "CI 工作流",
+  "summary": "PR 验证、桌面验收和官网发布的 GitHub Actions",
+  "kind": "工具",
+  "layer": "infra",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "scripts",
+      "why": "工作流调用工程脚本"
+    }
+  ],
+  "checkGap": "还没有校验工作流配置的 lint",
+  "mode": "improve"
+}

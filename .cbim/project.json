@@ -1,0 +1,151 @@
+{
+  "name": "cbim",
+  "summary": "",
+  "roots": [],
+  "ignore": [],
+  "loose": [
+    {
+      "path": "README.md",
+      "why": "工程说明"
+    },
+    {
+      "path": "AGENTS.md",
+      "why": "AI 说明"
+    },
+    {
+      "path": "CLAUDE.md",
+      "why": "AI 说明"
+    },
+    {
+      "path": ".gitignore",
+      "why": "版本管理配置"
+    },
+    {
+      "path": ".agents/**",
+      "why": "AI 工具发现入口，只指向 ainative/skills 正文"
+    },
+    {
+      "path": ".claude/**",
+      "why": "AI 工具发现入口，只指向 ainative/skills 正文"
+    },
+    {
+      "path": ".codex/**",
+      "why": "AI 工具发现入口，只指向 ainative/skills 正文"
+    },
+    {
+      "path": "legal/**",
+      "why": "许可证与声明"
+    },
+    {
+      "path": "LICENSE",
+      "why": "许可证"
+    },
+    {
+      "path": "test-results/**",
+      "why": "本地测试与验收产物"
+    },
+    {
+      "path": "package.json",
+      "why": "工程根配置：依赖和命令入口"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "why": "依赖锁定文件"
+    },
+    {
+      "path": "tsconfig.json",
+      "why": "工程根配置：TypeScript"
+    },
+    {
+      "path": "vite.*.config.ts",
+      "why": "工程根配置：各入口构建"
+    },
+    {
+      "path": "vitest.config.ts",
+      "why": "工程根配置：测试"
+    },
+    {
+      "path": "forge.config.ts",
+      "why": "工程根配置：桌面打包"
+    },
+    {
+      "path": "electron-builder.config.cjs",
+      "why": "工程根配置：桌面安装包"
+    },
+    {
+      "path": "desktop-builds.ts",
+      "why": "工程根配置：桌面构建入口清单"
+    },
+    {
+      "path": "index.html",
+      "why": "工程根配置：渲染进程页面入口"
+    },
+    {
+      "path": ".gitattributes",
+      "why": "版本管理配置"
+    },
+    {
+      "path": ".node-version",
+      "why": "工程根配置：Node 版本"
+    },
+    {
+      "path": ".npmrc",
+      "why": "工程根配置：包管理器"
+    }
+  ],
+  "resolvers": [],
+  "format": 4,
+  "architects": [
+    {
+      "name": "31577",
+      "key": "MCowBQYDK2VwAyEAzzrrcp128b6lgDlZTLFrzP30W/os5lq+0oOgNU6bCVY="
+    }
+  ],
+  "layers": [
+    {
+      "id": "infra",
+      "name": "工程设施",
+      "summary": "构建、检查、测试和 CI 流水线",
+      "uses": [
+        "product",
+        "base",
+        "docs"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "product",
+      "name": "产品",
+      "summary": "桌面客户端源码及其设计、UX 资料",
+      "uses": [
+        "base",
+        "docs"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "base",
+      "name": "资源与发布",
+      "summary": "品牌资源、官网、配套服务和安装包脚本",
+      "uses": [
+        "docs"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "docs",
+      "name": "文档",
+      "summary": "AI 协作规范与开发参考文档；不被代码引用，也不引用其他层",
+      "uses": [],
+      "within": true,
+      "free": false,
+      "observe": false
+    }
+  ]
+}

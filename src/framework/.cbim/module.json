@@ -1,0 +1,9 @@
+{
+  "name": "框架",
+  "summary": "定义模型能力与 Agent 引擎协议，供业务逻辑装配",
+  "layer": "framework",
+  "public": [
+    "**"
+  ],
+  "checkGap": "待架构师定"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "更新",
+  "summary": "为桌面宿主准备并安装 Windows 更新包",
+  "layer": "updater",
+  "public": [
+    "**"
+  ],
+  "checkGap": "待架构师定",
+  "risk": "high"
+}

@@ -1,0 +1,147 @@
+{
+  "name": "产品源码",
+  "summary": "桌面客户端源码",
+  "kind": "代码",
+  "layer": "product",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "assets",
+      "why": "使用品牌资源"
+    }
+  ],
+  "checkGap": "工程已有 pnpm typecheck、check:architecture、check:source-format、check:method-names，哪些挂到本模块待架构师定",
+  "layers": [
+    {
+      "id": "view",
+      "name": "界面",
+      "summary": "",
+      "uses": [
+        "bridge",
+        "engine",
+        "logic",
+        "resource",
+        "updater",
+        "fwui",
+        "framework",
+        "core"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "bridge",
+      "name": "桥接",
+      "summary": "",
+      "uses": [
+        "engine",
+        "logic",
+        "resource",
+        "updater",
+        "fwui",
+        "framework",
+        "core"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "engine",
+      "name": "引擎插件",
+      "summary": "",
+      "uses": [
+        "logic",
+        "resource",
+        "updater",
+        "fwui",
+        "framework",
+        "core"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "logic",
+      "name": "业务逻辑",
+      "summary": "",
+      "uses": [
+        "resource",
+        "updater",
+        "fwui",
+        "framework",
+        "core"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "resource",
+      "name": "资源",
+      "summary": "",
+      "uses": [
+        "updater",
+        "fwui",
+        "framework",
+        "core"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "updater",
+      "name": "更新",
+      "summary": "",
+      "uses": [
+        "fwui",
+        "framework",
+        "core"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "fwui",
+      "name": "UI 框架",
+      "summary": "",
+      "uses": [
+        "framework",
+        "core"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "framework",
+      "name": "框架",
+      "summary": "",
+      "uses": [
+        "core"
+      ],
+      "within": true,
+      "free": false,
+      "observe": false
+    },
+    {
+      "id": "core",
+      "name": "核心",
+      "summary": "",
+      "uses": [],
+      "within": true,
+      "free": false,
+      "observe": false
+    }
+  ],
+  "exports": [
+    "*"
+  ],
+  "mode": "improve"
+}

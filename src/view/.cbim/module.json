@@ -1,0 +1,19 @@
+{
+  "name": "界面",
+  "summary": "桌面主框架：管理项目、Office 对话和页面导航",
+  "layer": "view",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "src/framework-ui",
+      "why": "使用 UI 框架控件"
+    },
+    {
+      "on": "src/bridge",
+      "why": "通过受限宿主接口读写项目与运行状态"
+    }
+  ],
+  "checkGap": "待架构师定"
+}

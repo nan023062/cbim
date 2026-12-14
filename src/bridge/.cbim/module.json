@@ -1,0 +1,27 @@
+{
+  "name": "桥接",
+  "summary": "把桌面宿主与业务应用连接起来，并限制页面可触达的能力",
+  "layer": "bridge",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "src/logic",
+      "why": "把业务用例接到桌面进程"
+    },
+    {
+      "on": "src/resource",
+      "why": "装配资源"
+    },
+    {
+      "on": "src/core",
+      "why": "使用技术机制"
+    },
+    {
+      "on": "src/updater",
+      "why": "接入更新器"
+    }
+  ],
+  "checkGap": "待架构师定"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "业务逻辑",
+  "summary": "为桌面视图提供业务用例",
+  "layer": "logic",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "src/core",
+      "why": "使用技术机制"
+    },
+    {
+      "on": "src/framework",
+      "why": "装配模型能力与引擎协议"
+    },
+    {
+      "on": "src/resource",
+      "why": "读取和管理资源"
+    },
+    {
+      "on": "src/updater",
+      "why": "更新相关用例"
+    }
+  ],
+  "checkGap": "待架构师定",
+  "risk": "high"
+}

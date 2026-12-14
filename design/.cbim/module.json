@@ -1,0 +1,11 @@
+{
+  "name": "全局设计",
+  "summary": "产品目标、核心取舍和全局未落地设计",
+  "kind": "文档",
+  "layer": "product",
+  "public": [
+    "**"
+  ],
+  "checkGap": "文档模块，暂无 lint",
+  "mode": "improve"
+}

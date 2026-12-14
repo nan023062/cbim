@@ -1,0 +1,9 @@
+{
+  "name": "UI 框架",
+  "summary": "不含业务状态的 React 控件、可见性生命周期和窗口列表",
+  "layer": "fwui",
+  "public": [
+    "**"
+  ],
+  "checkGap": "待架构师定"
+}

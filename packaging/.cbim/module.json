@@ -1,0 +1,11 @@
+{
+  "name": "安装包脚本",
+  "summary": "Windows 安装包与更新器脚本",
+  "kind": "工具",
+  "layer": "base",
+  "public": [
+    "**"
+  ],
+  "checkGap": "还没有安装脚本 lint",
+  "mode": "improve"
+}

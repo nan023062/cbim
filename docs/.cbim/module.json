@@ -1,0 +1,11 @@
+{
+  "name": "开发参考文档",
+  "summary": "UI 框架、动效和资源注册客户端等参考说明",
+  "kind": "文档",
+  "layer": "docs",
+  "public": [
+    "**"
+  ],
+  "checkGap": "文档模块，暂无 lint",
+  "mode": "improve"
+}

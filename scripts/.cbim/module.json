@@ -1,0 +1,29 @@
+{
+  "name": "工程脚本",
+  "summary": "构建、架构与格式检查、签名和发布脚本",
+  "kind": "工具",
+  "layer": "infra",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "src",
+      "why": "检查、生成和构建产品源码"
+    },
+    {
+      "on": "assets",
+      "why": "打包和生成品牌资源"
+    },
+    {
+      "on": "website",
+      "why": "发布时同步官网版本信息"
+    },
+    {
+      "on": "services",
+      "why": "调用资源注册服务"
+    }
+  ],
+  "checkGap": "还没有专门挂到这个模块的 lint；工程已有 pnpm check:* 系列检查，哪些挂到本模块待架构师定",
+  "mode": "improve"
+}

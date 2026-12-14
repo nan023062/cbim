@@ -1,0 +1,11 @@
+{
+  "name": "运行资源",
+  "summary": "品牌图像与生成摘要等被实际消费的资源",
+  "kind": "资产",
+  "layer": "base",
+  "public": [
+    "**"
+  ],
+  "checkGap": "还没有资源规格 lint",
+  "mode": "improve"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "资源",
+  "summary": "可共享的资产定义和当前用户的本机资源",
+  "layer": "resource",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "src/core",
+      "why": "使用技术机制"
+    },
+    {
+      "on": "src/framework",
+      "why": "使用框架协议"
+    }
+  ],
+  "checkGap": "待架构师定"
+}

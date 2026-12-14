@@ -1,0 +1,11 @@
+{
+  "name": "配套服务",
+  "summary": "资源注册服务",
+  "kind": "代码",
+  "layer": "base",
+  "public": [
+    "**"
+  ],
+  "checkGap": "还没有服务 lint",
+  "mode": "improve"
+}

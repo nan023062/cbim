@@ -1,0 +1,19 @@
+{
+  "name": "引擎插件",
+  "summary": "把不同供应商和专业循环适配到统一执行协议",
+  "layer": "engine",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "src/logic",
+      "why": "实现业务层的引擎协议"
+    },
+    {
+      "on": "src/core",
+      "why": "使用技术机制"
+    }
+  ],
+  "checkGap": "待架构师定"
+}

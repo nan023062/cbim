@@ -1,0 +1,21 @@
+{
+  "name": "模块 UX",
+  "summary": "按源码路径归类的模块 UX 说明、配置与原型",
+  "kind": "文档",
+  "layer": "product",
+  "public": [
+    "**"
+  ],
+  "dependsOn": [
+    {
+      "on": "src",
+      "why": "原型和说明引用对应源码"
+    },
+    {
+      "on": "design",
+      "why": "引用全局设计"
+    }
+  ],
+  "checkGap": "文档与原型模块，暂无 lint",
+  "mode": "improve"
+}

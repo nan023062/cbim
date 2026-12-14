@@ -16,6 +16,17 @@
       "why": "引用全局设计"
     }
   ],
-  "checkGap": "文档与原型模块，暂无 lint",
+  "checks": [
+    {
+      "id": "links",
+      "what": "Markdown/HTML 相对链接指向存在的文件",
+      "run": "node ../.cbim/lint.mjs links"
+    },
+    {
+      "id": "syntax",
+      "what": "JS/MJS/CJS 文件通过 node --check",
+      "run": "node ../.cbim/lint.mjs syntax"
+    }
+  ],
   "mode": "improve"
 }

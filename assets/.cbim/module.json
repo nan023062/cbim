@@ -6,6 +6,12 @@
   "public": [
     "**"
   ],
-  "checkGap": "还没有资源规格 lint",
+  "checks": [
+    {
+      "id": "brand",
+      "what": "品牌图标与摘要一致（scripts/build-brand-assets.mjs --check）",
+      "run": "node ../.cbim/lint.mjs brand"
+    }
+  ],
   "mode": "improve"
 }

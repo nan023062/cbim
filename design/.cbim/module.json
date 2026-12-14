@@ -6,6 +6,12 @@
   "public": [
     "**"
   ],
-  "checkGap": "文档模块，暂无 lint",
+  "checks": [
+    {
+      "id": "links",
+      "what": "Markdown/HTML 相对链接指向存在的文件",
+      "run": "node ../.cbim/lint.mjs links"
+    }
+  ],
   "mode": "improve"
 }

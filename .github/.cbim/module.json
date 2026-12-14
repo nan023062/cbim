@@ -12,6 +12,12 @@
       "why": "工作流调用工程脚本"
     }
   ],
-  "checkGap": "还没有校验工作流配置的 lint",
+  "checks": [
+    {
+      "id": "workflows",
+      "what": "工作流 YAML 可解析，调用的 pnpm 命令与脚本存在",
+      "run": "node ../.cbim/lint.mjs workflows"
+    }
+  ],
   "mode": "improve"
 }

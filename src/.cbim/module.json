@@ -12,7 +12,13 @@
       "why": "使用品牌资源"
     }
   ],
-  "checkGap": "工程已有 pnpm typecheck、check:architecture、check:source-format、check:method-names，哪些挂到本模块待架构师定",
+  "checks": [
+    {
+      "id": "arch",
+      "what": "src 各 ARCHITECTURE.md 生成区与源码一致（scripts/source-architecture.mjs --check）",
+      "run": "node ../.cbim/lint.mjs arch"
+    }
+  ],
   "layers": [
     {
       "id": "view",

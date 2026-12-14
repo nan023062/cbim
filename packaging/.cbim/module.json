@@ -6,6 +6,12 @@
   "public": [
     "**"
   ],
-  "checkGap": "还没有安装脚本 lint",
+  "checks": [
+    {
+      "id": "packaging-refs",
+      "what": "打包配置与脚本引用的 packaging/ 文件都存在",
+      "run": "node ../.cbim/lint.mjs packaging-refs"
+    }
+  ],
   "mode": "improve"
 }

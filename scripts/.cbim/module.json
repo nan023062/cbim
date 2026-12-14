@@ -24,6 +24,17 @@
       "why": "调用资源注册服务"
     }
   ],
-  "checkGap": "还没有专门挂到这个模块的 lint；工程已有 pnpm check:* 系列检查，哪些挂到本模块待架构师定",
+  "checks": [
+    {
+      "id": "syntax",
+      "what": "JS/MJS/CJS 文件通过 node --check",
+      "run": "node ../.cbim/lint.mjs syntax"
+    },
+    {
+      "id": "deps",
+      "what": "依赖无循环、可解析、不越过逻辑边界（scripts/check-dependencies.mjs）",
+      "run": "node ../.cbim/lint.mjs deps"
+    }
+  ],
   "mode": "improve"
 }

@@ -1,0 +1,129 @@
+{
+  "design-ux": {
+    "links": [
+      "design-ux/src/view/office/CONFIG.md -> ../../../../src/framework-ui/ResourceLogo.tsx"
+    ]
+  },
+  "src/bridge": {
+    "format": [
+      "src/bridge/contracts/discovery.ts: 格式不符",
+      "src/bridge/preload/desktop-menu.ts: 格式不符",
+      "src/bridge/server/desktop/main.ts: 静态 import 必须集中在正文之前，请核对加载顺序后移动",
+      "src/bridge/server/desktop/office-approvals.ts: 格式不符",
+      "src/bridge/server/desktop/office-tools.ts: 格式不符"
+    ],
+    "methods": [
+      "src/bridge/server/desktop/office-approvals.ts naming:type:Entry.finish"
+    ]
+  },
+  "src/core": {
+    "format": [
+      "src/core/utility/tool-receipt.ts: 格式不符"
+    ]
+  },
+  "src/engine-plugins": {
+    "format": [
+      "src/engine-plugins/native-tools.ts: 格式不符"
+    ]
+  },
+  "src/framework": {
+    "format": [
+      "src/framework/business/project.ts: 格式不符",
+      "src/framework/cability/agent/default-tools.ts: 格式不符",
+      "src/framework/monitor/index.ts: 格式不符",
+      "src/framework/office/members.ts: 格式不符"
+    ]
+  },
+  "src/framework-ui": {
+    "format": [
+      "src/framework-ui/composition.tsx: 格式不符",
+      "src/framework-ui/containers/Popover.tsx: 格式不符",
+      "src/framework-ui/containers/ScrollWindow.tsx: 格式不符",
+      "src/framework-ui/containers/layout/PaneDivider.tsx: 格式不符",
+      "src/framework-ui/containers/layout/ThreePaneLayout.tsx: 格式不符",
+      "src/framework-ui/containers/layout/panes.ts: 格式不符",
+      "src/framework-ui/containers/windows/ConfirmWindow.tsx: 格式不符",
+      "src/framework-ui/containers/windows/ModalWindow.tsx: 格式不符",
+      "src/framework-ui/controls.tsx: 格式不符",
+      "src/framework-ui/elements.ts: 格式不符",
+      "src/framework-ui/index.ts: 格式不符",
+      "src/framework-ui/interaction/GraphSystem.ts: 格式不符",
+      "src/framework-ui/interaction/UIGraphic.tsx: 格式不符",
+      "src/framework-ui/widgets/Button.tsx: 格式不符",
+      "src/framework-ui/widgets/Fields.tsx: 格式不符",
+      "src/framework-ui/widgets/IconButton.tsx: 格式不符",
+      "src/framework-ui/widgets/ListItem.tsx: 格式不符",
+      "src/framework-ui/widgets/StateButton.tsx: 格式不符",
+      "src/framework-ui/widgets/Toggle.tsx: 格式不符",
+      "src/framework-ui/widgets/Tooltip.tsx: 格式不符"
+    ],
+    "methods": [
+      "src/framework-ui/containers/layout/ThreePaneLayout.tsx naming:function:ThreePaneLayout.onWidthChange"
+    ]
+  },
+  "src/logic": {
+    "format": [
+      "src/logic/projects/agent-settings.ts: 格式不符",
+      "src/logic/projects/business-contract.ts: 格式不符",
+      "src/logic/projects/business-directory.ts: 格式不符",
+      "src/logic/projects/git-worktrees.ts: 格式不符",
+      "src/logic/projects/index.ts: 格式不符",
+      "src/logic/projects/market-source.ts: 格式不符",
+      "src/logic/projects/market-templates.ts: 格式不符",
+      "src/logic/projects/office-inputs.ts: 格式不符",
+      "src/logic/projects/offices.ts: 格式不符",
+      "src/logic/projects/organization-contract.ts: 格式不符",
+      "src/logic/projects/organization-directory.ts: 格式不符",
+      "src/logic/projects/project.ts: 格式不符",
+      "src/logic/resource-management/index.ts: 格式不符",
+      "src/logic/resource-management/local-registry.ts: 格式不符",
+      "src/logic/resource-management/registry-origin.ts: 格式不符",
+      "src/logic/updates/engine-artifacts.ts: 格式不符",
+      "src/logic/updates/service/download-service.ts: 格式不符",
+      "src/logic/updates/service/engine-artifacts.ts: 格式不符",
+      "src/logic/updates/service/runtime-download.ts: 格式不符",
+      "src/logic/updates/service/runtime-manifest.ts: 格式不符",
+      "src/logic/updates/service/runtime-store.ts: 格式不符"
+    ]
+  },
+  "src/resource": {
+    "format": [
+      "src/resource/engines/engine-packages.ts: 格式不符",
+      "src/resource/office-history.ts: 格式不符",
+      "src/resource/plugins/manager.ts: 格式不符"
+    ]
+  },
+  "src/view": {
+    "format": [
+      "src/view/desktop/DesktopShell.tsx: 格式不符",
+      "src/view/desktop/ProjectSidebar.tsx: 格式不符",
+      "src/view/discovery/EnginePackagesView.tsx: 格式不符",
+      "src/view/discovery/MenuViews.tsx: 格式不符",
+      "src/view/extension/ExtensionPanel.tsx: 格式不符",
+      "src/view/main.ts: 格式不符",
+      "src/view/monitor/ResourceMonitor.tsx: 格式不符",
+      "src/view/office/AgentSettingsDialog.tsx: 格式不符",
+      "src/view/office/BusinessNodeDialog.tsx: 格式不符",
+      "src/view/office/BusinessPanel.tsx: 格式不符",
+      "src/view/office/MainAgentPicker.tsx: 格式不符",
+      "src/view/office/OfficeApprovalCards.tsx: 格式不符",
+      "src/view/office/OfficeQueuePanel.tsx: 格式不符",
+      "src/view/office/OfficeView.tsx: 格式不符",
+      "src/view/office/OrganizationNodeDialog.tsx: 格式不符",
+      "src/view/office/OrganizationPanel.tsx: 格式不符",
+      "src/view/office/PermissionPicker.tsx: 格式不符",
+      "src/view/office/SkillInput.tsx: 格式不符",
+      "src/view/office/Transcript.tsx: 格式不符",
+      "src/view/office/TurnRail.tsx: 格式不符",
+      "src/view/settings/EmbeddingModels.tsx: 格式不符",
+      "src/view/settings/ModelSettings.tsx: 格式不符",
+      "src/view/settings/ProviderConnections.tsx: 格式不符",
+      "src/view/settings/SettingsView.tsx: 格式不符",
+      "src/view/shared/ResourceLogo.tsx: 格式不符",
+      "src/view/shared/transfers.tsx: 格式不符"
+    ],
+    "methods": [
+      "src/view/shared/ResourceLogo.tsx naming:function:ResourceLogoEditor.onChange"
+    ]
+  }
+}

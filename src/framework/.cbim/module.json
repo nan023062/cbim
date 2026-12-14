@@ -5,5 +5,26 @@
   "public": [
     "**"
   ],
-  "checkGap": "待架构师定"
+  "checks": [
+    {
+      "id": "types",
+      "what": "TypeScript 类型检查（整工程 tsc，只报告本模块文件）",
+      "run": "node ../../.cbim/lint.mjs types"
+    },
+    {
+      "id": "format",
+      "what": "源码排版符合 05 规范（scripts/source-format.mjs 的 formatSource）",
+      "run": "node ../../.cbim/lint.mjs format"
+    },
+    {
+      "id": "methods",
+      "what": "方法命名 PascalCase 与外部约定例外（scripts/check-method-names.mjs）",
+      "run": "node ../../.cbim/lint.mjs methods"
+    },
+    {
+      "id": "deps",
+      "what": "依赖无循环、可解析、不越过逻辑边界（scripts/check-dependencies.mjs）",
+      "run": "node ../../.cbim/lint.mjs deps"
+    }
+  ]
 }

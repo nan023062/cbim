@@ -6,6 +6,17 @@
   "public": [
     "**"
   ],
-  "checkGap": "还没有服务 lint",
+  "checks": [
+    {
+      "id": "syntax",
+      "what": "JS/MJS/CJS 文件通过 node --check",
+      "run": "node ../.cbim/lint.mjs syntax"
+    },
+    {
+      "id": "deps",
+      "what": "依赖无循环、可解析、不越过逻辑边界（scripts/check-dependencies.mjs）",
+      "run": "node ../.cbim/lint.mjs deps"
+    }
+  ],
   "mode": "improve"
 }

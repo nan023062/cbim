@@ -10,7 +10,8 @@ import { auditDependencies } from './check-dependencies.mjs';
 const norm=p=>p.replaceAll('\\','/');
 // 只为产品目录建模；根 tests 是验证设施，旧 unittest 也不视为产品子模块。
 // 目录本身也登记，不能漏过尚未编写说明的空目录。
-const excludedDirectories=new Set(['node_modules','.git','build','.vite','test-results','__pycache__','unittest']);
+// .cbim 是 CBIM 模块声明与知识目录，不属于源码说明，也不是产品子模块。
+const excludedDirectories=new Set(['node_modules','.git','.cbim','build','.vite','test-results','__pycache__','unittest']);
 const sourceDirectories=[];
 function walk(directory){
  sourceDirectories.push(directory);

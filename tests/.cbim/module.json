@@ -32,6 +32,22 @@
       "why": "测试资源注册服务"
     }
   ],
-  "checkGap": "测试登记已有 pnpm check:test-modules，是否挂到本模块待架构师定",
+  "checks": [
+    {
+      "id": "test-registry",
+      "what": "测试归属登记完整（scripts/test-modules.mjs --check）",
+      "run": "node ../.cbim/lint.mjs test-registry"
+    },
+    {
+      "id": "types",
+      "what": "TypeScript 类型检查（整工程 tsc，只报告本模块文件）",
+      "run": "node ../.cbim/lint.mjs types"
+    },
+    {
+      "id": "deps",
+      "what": "依赖无循环、可解析、不越过逻辑边界（scripts/check-dependencies.mjs）",
+      "run": "node ../.cbim/lint.mjs deps"
+    }
+  ],
   "mode": "improve"
 }

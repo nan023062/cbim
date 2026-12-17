@@ -4,7 +4,7 @@
  */
 import { ScrollWindow, IconButton, Button, FieldLabel, Icon, Input, ListItem } from '../../framework-ui';
 import { EngineLogo, ResourceLogo } from '../shared/ResourceLogo';
-import { useEffect, useState } from 'react';
+import { useDeferredValue, useEffect, useState } from 'react';
 
 import type { OrganizationSnapshot, AgentConfiguration } from '../../bridge/contracts/discovery';
 
@@ -63,7 +63,9 @@ export function OrganizationPanel({ project, OnBack, OnManageModels }: { project
   for (const node of nodes)
     children.set(node.parentId, [...(children.get(node.parentId) ?? []), node.id]);
 
-  const term = query.trim().toLocaleLowerCase();
+  const deferredQuery = useDeferredValue(query);
+
+  const term = deferredQuery.trim().toLocaleLowerCase();
 
   const visible = new Set<string>();
 
@@ -131,8 +133,15 @@ export function OrganizationPanel({ project, OnBack, OnManageModels }: { project
 
   const save = (value: OrganizationSnapshot) => { const created = value.nodes.find(item => !byId.has(item.id)); setSnapshot(value); setSelected(previous => created?.id ?? (value.nodes.some(item => item.id === previous) ? previous : value.nodes.at(-1)?.id)); setCollapsed(new Set()); setQuery(''); setError(''); };
 
+  const [portableNotice, setPortableNotice] = useState('');
+
+  const exportPortable = async () => { if (!window.desktopMenu.OrganizationExport) return; try { const pkg = await window.desktopMenu.OrganizationExport(project); await navigator.clipboard?.writeText(JSON.stringify(pkg, null, 2)); setPortableNotice(`已复制可移植员工包（${pkg.nodes.length} 节点，不含项目记忆与凭据）`); } catch (err) { setError(String(err)); } };
+
+  const importPortable = async () => { if (!window.desktopMenu.OrganizationImport) return; try { const raw = await navigator.clipboard?.readText(); if (!raw?.trim()) return; const next = await window.desktopMenu.OrganizationImport(project, JSON.parse(raw), false); save(next); setPortableNotice('已导入跨项目员工组织'); } catch (err) { setError('导入员工包失败：' + String(err)); } };
+
   return <section {...ScrollWindow.native} className="business-page organization-tree-page" aria-label="组织架构">
-    <header><Action label="返回对话" icon="back" OnClick={OnBack} /><h2>组织架构</h2><Action label="新增顶层团队" icon="teamAdd" disabled={!snapshot || loading} OnClick={() => setEdit({ action: 'create', kind: 'team', parentId: null })} /><Action label="新增顶层成员" icon="personAdd" disabled={!snapshot || loading} OnClick={() => setEdit({ action: 'create', kind: 'agent', parentId: null })} /><Action label="刷新组织" icon="retry" disabled={loading} OnClick={() => setRefresh(value => value + 1)} /></header>
+    <header><Action label="返回对话" icon="back" OnClick={OnBack} /><h2>组织架构</h2><Action label="新增顶层团队" icon="teamAdd" disabled={!snapshot || loading} OnClick={() => setEdit({ action: 'create', kind: 'team', parentId: null })} /><Action label="新增顶层成员" icon="personAdd" disabled={!snapshot || loading} OnClick={() => setEdit({ action: 'create', kind: 'agent', parentId: null })} /><Button type="button" disabled={!snapshot || loading} title="导出不含项目记忆与凭据的跨项目员工组织包" onClick={() => void exportPortable()}>导出</Button><Button type="button" disabled={loading} title="从剪贴板导入跨项目员工组织包" onClick={() => void importPortable()}>导入</Button><Action label="刷新组织" icon="retry" disabled={loading} OnClick={() => setRefresh(value => value + 1)} /></header>
+    {portableNotice && <p className="cbim-toast" role="status">{portableNotice}</p>}
     <p className="business-caption">{nodes.filter(node => node.kind === 'team').length} 个团队 · {nodes.filter(node => node.kind === 'agent').length} 名成员{loading ? ' · 正在读取…' : ''}</p>
     {error && <p role="alert">{error}{snapshot && '。当前保留上次读取结果。'}</p>}
     {!snapshot ? <p role="status">{loading ? '正在读取组织…' : '读取失败，请刷新重试。'}</p> : <div className="business-layout">

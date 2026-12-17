@@ -10,22 +10,48 @@ import { projectRootModuleId } from './project-root';
 
 import type { Workspace, WorkspaceTree } from './workspace';
 
+import { ModuleGraphPlanner, type ModuleContextPack, type ModuleTreeGraph } from './module-graph';
+
 import { WorkspaceInstance, type WorkspaceOpenContext, type WorkspaceInstanceFactory } from './workspace-instance';
 
-/** 一个项目是一棵业务树的根；旧知识索引的 roots 为直属工作区。 */
+/** 一个项目是一棵业务树的根；同时支持旧工作区树与 CBIM 虚拟程序集模块图。 */
 export class Project
 {
   public readonly kind = 'project';
 
   public readonly id = projectRootModuleId;
 
-  public constructor(private _tree: WorkspaceTree)
+  private _moduleGraph?: ModuleTreeGraph;
+
+  public constructor(private _tree: WorkspaceTree, moduleGraph?: ModuleTreeGraph)
   {
+    this._moduleGraph = moduleGraph ? structuredClone(moduleGraph) : undefined;
   }
 
-  public UpdateTree(tree: WorkspaceTree): void
+  public UpdateTree(tree: WorkspaceTree, moduleGraph?: ModuleTreeGraph): void
   {
     this._tree = structuredClone(tree);
+
+    if (moduleGraph !== undefined)
+      this._moduleGraph = structuredClone(moduleGraph);
+  }
+
+  /** 返回当前项目加载的 CBIM 模块树只读快照（若未接入则返回 undefined）。 */
+  public get moduleGraph(): ModuleTreeGraph | undefined
+  {
+    return this._moduleGraph;
+  }
+
+  /** 将项目相对文件映射到所属模块 ID。 */
+  public ResolveModuleOwner(relativeFile: string): string | null
+  {
+    return this._moduleGraph ? ModuleGraphPlanner.OwnerModule(this._moduleGraph, relativeFile) : null;
+  }
+
+  /** 为多模块任务装配最小上下文（目标模块知识 + 直接依赖模块公开面）。 */
+  public BuildModuleContext(moduleIds: readonly string[]): ModuleContextPack | undefined
+  {
+    return this._moduleGraph ? ModuleGraphPlanner.BuildModuleContext(this._moduleGraph, moduleIds) : undefined;
   }
 
   public get children(): readonly string[]
@@ -72,6 +98,7 @@ export class Project
     if (!description || description.virtual)
     {
       const choices = this.SelectableWorkspaces().map(node => node.name + ' (' + node.id + ')');
+
       throw new Error('派发需要物理工作区的 workspaceId，当前值无效：' + id + '\n' + (choices.length ? '可选工作区：\n' + choices.join('\n') : '项目中尚无可选工作区，请先创建物理业务节点。'));
     }
 

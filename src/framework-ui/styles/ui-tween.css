@@ -28,6 +28,9 @@
 @keyframes ui-breathe { to { opacity:.45; } }
 @keyframes ui-scale { from { transform:scale(.96); } to { transform:scale(1); } }
 @keyframes ui-pingpong { from { transform:translateX(-3px); } to { transform:translateX(3px); } }
+@keyframes cbim-node-stream { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes cbim-signal-flow { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+@keyframes cbim-ring-pulse { 0% { transform: scale(.85); opacity: .9; } 70% { transform: scale(1.65); opacity: 0; } 100% { transform: scale(1.65); opacity: 0; } }
 [data-motion=fade-in] { animation:ui-fade-in var(--ui-normal) var(--ui-ease-out) both; }
 [data-motion=fade-out] { animation:ui-fade-out var(--ui-fast) var(--ui-ease-in) forwards; }
 [data-motion=float] { animation:ui-float 1s var(--ui-ease-in-out) infinite alternate; }

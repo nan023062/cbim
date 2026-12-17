@@ -4,7 +4,7 @@
  */
 import { changeEvents } from '../events';
 
-import { Project, type WorkspaceInstance, type WorkspaceInstanceFactory } from '../business';
+import { Project, type CompilationResult, type WorkspaceInstance, type WorkspaceInstanceFactory } from '../business';
 
 import { Workstation } from './workstation';
 
@@ -22,7 +22,11 @@ export interface TaskAssignment
 
   workspaceInstanceId: string;
 
+  moduleIds?: readonly string[];
+
   goal: string;
+
+  acceptanceCriteria?: readonly string[];
 
   parentTaskId?: string;
 }
@@ -36,18 +40,36 @@ type PlannedTask = TaskAssignment &
 
 type Executor<T> = (task: OfficeTask, agent: ReturnType<Organization['Allocate']>, workspace: WorkspaceInstance, signal: AbortSignal) => Promise<T>;
 
+export interface TaskCompilationHooks<T>
+{
+  /** 只在依赖整个工作树的文件快照取证时互斥同级写入。 */
+  isolateChanges?: boolean;
+
+  /** 编译通过后由派发方确认最新交付已完成任务目标。 */
+  IsGoalAchieved?(result: T): boolean;
+
+  Compile?(task: OfficeTask, result: T, workspace: WorkspaceInstance, signal: AbortSignal): Promise<CompilationResult>;
+
+  Repair?(task: OfficeTask, agent: ReturnType<Organization['Allocate']>, workspace: WorkspaceInstance, result: T, compilation: CompilationResult, signal: AbortSignal): Promise<T>;
+
+  maxRepairAttempts?: number;
+}
+
 type Handle<T> =
   {
     id: string;
 
-    done: Promise<T>
+    done: Promise<T>;
+
+    /** 结果落定且对应执行、返修和编译调用均已退出。 */
+    drained: Promise<void>
   };
 
 export interface MainTaskCommands
 {
-  DispatchTask<T>(request: TaskAssignment, execute: Executor<T>): Handle<T>;
+  DispatchTask<T>(request: TaskAssignment, execute: Executor<T>, hooks?: TaskCompilationHooks<T>): Handle<T>;
 
-  SubmitTaskGraph<T>(plan: readonly PlannedTask[], execute: Executor<T>): Handle<T>[];
+  SubmitTaskGraph<T>(plan: readonly PlannedTask[], execute: Executor<T>, hooks?: TaskCompilationHooks<T>): Handle<T>[];
 
   Suspend(id: string, reason: string): void;
 
@@ -159,8 +181,8 @@ export class Office
     const check = () => { if (this.stopping || this.mainSession !== session) throw Error('Main Agent session has ended'); };
 
     const commands: MainTaskCommands = {
-      DispatchTask: (request, execute) => { check(); return this.#Submit([{ ...request, id: crypto.randomUUID() }], execute)[0]; },
-      SubmitTaskGraph: (plan, execute) => { check(); return this.#Submit(plan, execute); },
+      DispatchTask: (request, execute, hooks) => { check(); return this.#Submit([{ ...request, id: crypto.randomUUID() }], execute, hooks)[0]; },
+      SubmitTaskGraph: (plan, execute, hooks) => { check(); return this.#Submit(plan, execute, hooks); },
       Suspend: (id, reason) => { check(); this.tasks.Suspend(id, reason); },
       Resume: (id, instruction) => { check(); this.tasks.Resume(id, instruction); },
       Cancel: id => { check(); this.tasks.Cancel(id); },
@@ -283,9 +305,12 @@ export class Office
 
   private readonly bindings = new Map<string, ReturnType<Organization['Allocate']>>();
 
-  #Submit<T>(plan: readonly PlannedTask[], execute: Executor<T>)
+  #Submit<T>(plan: readonly PlannedTask[], execute: Executor<T>, hooks?: TaskCompilationHooks<T>)
   {
-    const nodes = plan.map(node => { const workspace = this.FindWorkspace(node.workspaceInstanceId); if (!workspace) throw Error('Unknown Office workstation'); const agent = node.memberId === undefined ? this.principal : this.members.GetMember(node.memberId); this.bindings.set(agent.id, agent); const { memberId, ...assignment } = node; return { ...assignment, dependsOn: node.dependsOn ?? [], agentId: agent.id, Execute: (task: OfficeTask, signal: AbortSignal) => { const assigned = this.ListAgents().find(item => item.id === task.agentId); const desk = this.FindWorkspace(task.workspaceInstanceId); if (!assigned || !desk) throw Error('Task assignment is no longer available'); const binding = this.bindings.get(assigned.id); if (!binding) throw Error('Unknown Worker'); return execute(task, binding, desk, signal); } }; });
+    if (!hooks?.Compile && (this.project.moduleGraph || plan.some(item => item.moduleIds?.length)))
+      throw Error('模块任务必须提供增量编译检查');
+
+    const nodes = plan.map(node => { const workspace = this.FindWorkspace(node.workspaceInstanceId); if (!workspace) throw Error('Unknown Office workstation'); const agent = node.memberId === undefined ? this.principal : this.members.GetMember(node.memberId); this.bindings.set(agent.id, agent); const { memberId, ...assignment } = node; const resolveContext = (task: OfficeTask) => { const assigned = this.ListAgents().find(item => item.id === task.agentId); const desk = this.FindWorkspace(task.workspaceInstanceId); if (!assigned || !desk) throw Error('Task assignment is no longer available'); const binding = this.bindings.get(assigned.id); if (!binding) throw Error('Unknown Worker'); return { binding, desk }; }; return { ...assignment, dependsOn: node.dependsOn ?? [], agentId: agent.id, exclusiveRoot: hooks?.isolateChanges ? JSON.stringify([workspace.projectRoot, node.parentTaskId]) : undefined, maxRepairAttempts: hooks?.maxRepairAttempts, IsGoalAchieved: hooks?.IsGoalAchieved, Execute: (task: OfficeTask, signal: AbortSignal) => { const { binding, desk } = resolveContext(task); return execute(task, binding, desk, signal); }, ...(hooks?.Compile ? { Compile: (task: OfficeTask, result: T, signal: AbortSignal) => { const { desk } = resolveContext(task); return hooks.Compile!(task, result, desk, signal); } } : {}), ...(hooks?.Repair ? { Repair: (task: OfficeTask, result: T, compilation: CompilationResult, signal: AbortSignal) => { const { binding, desk } = resolveContext(task); return hooks.Repair!(task, binding, desk, result, compilation, signal); } } : {}) }; });
 
     return this.tasks.SubmitGraph(nodes);
   }

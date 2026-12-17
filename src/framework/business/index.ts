@@ -13,3 +13,5 @@ export { WorkspaceInstance, type WorkspaceOpenContext, type WorkspaceWorktree, t
 export { WorkflowScope } from './workflow';
 
 export type { WorkflowDefinition } from '../skills';
+
+export { ModuleGraphPlanner, type ModuleArrange, type ModuleCheckSpec, type ModuleCompilerPort, type ModuleContextPack, type ModuleControlMode, type ModuleDependency, type ModuleKnowledge, type ModuleLayerRule, type ModuleNode, type ModuleRiskLevel, type ModuleTreeGraph, type ObservedModuleDependency, type StructureProposalSummary, type CompileDiagnostic, type CompileScope, type CompileViolationKind, type CompilationResult } from './module-graph';

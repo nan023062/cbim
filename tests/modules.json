@@ -16,12 +16,52 @@
         ],
         "integration": [
           "tests/src/logic/projects/office-dispatch.test.ts",
+          "tests/src/logic/projects/office-compilation-gate.test.ts",
           "tests/src/logic/projects/agent-settings.test.ts",
           "tests/src/logic/projects/organization-directory.test.ts",
           "tests/src/logic/projects/architecture-live.test.ts",
           "tests/src/logic/projects/office-queue.test.ts",
           "tests/src/logic/projects/navigation.test.ts"
         ]
+      }
+    },
+    "framework/business": {
+      "directory": "src/framework/business",
+      "roots": [
+        "src/framework/business/"
+      ],
+      "tests": {
+        "unit": [
+          "tests/src/framework/business/module-graph.test.ts"
+        ],
+        "contract": [],
+        "integration": []
+      }
+    },
+    "resource/cbim": {
+      "directory": "src/resource/cbim",
+      "roots": [
+        "src/resource/cbim/"
+      ],
+      "tests": {
+        "unit": [],
+        "contract": [],
+        "integration": [
+          "tests/src/resource/cbim/cbim-multi-project.test.ts"
+        ]
+      }
+    },
+    "view/office": {
+      "directory": "src/view/office",
+      "roots": [
+        "src/view/office/"
+      ],
+      "tests": {
+        "unit": [
+          "tests/src/view/office/board-performance.test.ts"
+        ],
+        "contract": [],
+        "integration": []
       }
     },
     "bridge/server/desktop": {
@@ -267,17 +307,6 @@
         "integration": []
       },
       "directory": "src/engine-plugins/transport"
-    },
-    "bridge/server/ipc": {
-      "roots": [
-        "src/bridge/server/ipc/"
-      ],
-      "tests": {
-        "unit": [],
-        "contract": [],
-        "integration": []
-      },
-      "directory": "src/bridge/server/ipc"
     },
     "logic/execution/platform": {
       "roots": [
@@ -868,11 +897,14 @@
     },
     "framework/office": {
       "roots": [
-        "src/framework/office/"
+        "src/framework/office/",
+        "src/framework/cbim-runtime.ts"
       ],
       "directory": "src/framework/office",
       "tests": {
-        "unit": [],
+        "unit": [
+          "tests/src/framework/office/compilation-repair-loop.test.ts"
+        ],
         "contract": [
           "tests/src/framework/office/agent-call-exchange.test.ts",
           "tests/src/framework/office/session.test.ts",

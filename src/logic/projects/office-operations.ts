@@ -27,8 +27,8 @@ export const environmentNotice = z.object({ evidenceId: z.string().min(1).max(51
 
 export const officePlanSchema = z.object({ goal: z.string().trim().min(1), business: z.string().trim().min(1), organization: z.string().trim().min(1), tasks: z.array(z.object({ title: z.string().trim().min(1), owner: z.string().trim().min(1), workspace: z.string().trim().min(1), purpose: z.string().trim().min(1), dependencies: z.array(z.string().min(1)) }).strict()).min(1) }).strict();
 
-/** 派发只引用已登记岗位和工作区，不接受权限或任意模型身份。 */
-export const officeDispatchSchema = z.object({ memberId: z.string().min(1).max(2048), workspaceId: z.string().min(1).max(2048), directory: z.string().min(1).max(2048).default('.'), goal: z.string().trim().min(1).max(32000) }).strict();
+/** 派发只引用已登记岗位和模块/工作区列表，不接受权限或任意模型身份。 */
+export const officeDispatchSchema = z.object({ memberId: z.string().min(1).max(2048), workspaceId: z.string().min(1).max(2048), directory: z.string().min(1).max(2048).default('.'), moduleIds: z.array(z.string().trim().min(1).max(2048)).max(64).optional(), acceptanceCriteria: z.array(z.string().trim().min(1).max(1000)).max(32).optional(), goal: z.string().trim().min(1).max(32000) }).strict();
 
 /** 本次派发的业务目标及工位选择。 */
 export type OfficeDispatchInput = z.infer<typeof officeDispatchSchema>;

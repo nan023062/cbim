@@ -22,7 +22,8 @@ SkillInput 根据当前助理可用 Skill 清单提供 `/` 补全，支持名称
 | --- | --- |
 | [SkillInput](SkillInput.tsx) | 可用技能的斜杠命令补全与草稿交互，不负责派发。 |
 | [OfficeView](OfficeView.tsx) | 展示当前会话及其输入框。 |
-| [BusinessPanel](BusinessPanel.tsx) | 当前业务树的层级导航、搜索、详情与编辑入口。 |
+| [BusinessPanel](BusinessPanel.tsx) | 当前业务树的 CBIM 分层动效架构板、层级导航、编译诊断、架构师确认与编辑入口。 |
+| [CbimModuleBoard](CbimModuleBoard.tsx) | 与 CBIM 插件一致的分层卡片看板、单向流光依赖边与 O(N) 布局函数。 |
 | [BusinessNodeDialog](BusinessNodeDialog.tsx) | 业务资料、来源范围、归属调整与删除确认。 |
 | [OrganizationPanel](OrganizationPanel.tsx) | 组织树、查询、详情和图标操作，协调资料与能力编辑。 |
 | [OrganizationNodeDialog](OrganizationNodeDialog.tsx) | 新增、编辑与删除确认，错误保留输入与版本。 |
@@ -75,22 +76,27 @@ N_7eea51e09f38 ..> N_0ed9b2051bb7 : 依赖
 N_0ed9b2051bb7 ..> N_344141f2516b : 依赖
 ```
 
-### 关系组 2：BusinessNodeDialog
+### 关系组 2：BusinessPanel
 
 ```mermaid
 classDiagram
-class N_edc86e1c0e2b["BusinessNodeDialog"] {
-  <<component>>
-}
-click N_edc86e1c0e2b href "BusinessNodeDialog.tsx"
 class N_b15395ac4ab4["BusinessPanel"] {
   <<component>>
 }
 click N_b15395ac4ab4 href "BusinessPanel.tsx"
+class N_e630e79b903b["CbimModuleBoard"] {
+  <<component>>
+}
+click N_e630e79b903b href "CbimModuleBoard.tsx"
+class N_edc86e1c0e2b["BusinessNodeDialog"] {
+  <<component>>
+}
+click N_edc86e1c0e2b href "BusinessNodeDialog.tsx"
 class N_ae2d02e6d4c7["OrganizationNodeDialog"] {
   <<component>>
 }
 click N_ae2d02e6d4c7 href "OrganizationNodeDialog.tsx"
+N_b15395ac4ab4 ..> N_e630e79b903b : 依赖
 N_b15395ac4ab4 ..> N_edc86e1c0e2b : 依赖
 ```
 

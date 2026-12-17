@@ -37,7 +37,7 @@ export class CbimRuntime
 
       this.organization = this.CreateOrganization(resources.projectId);
 
-      this.project = new Project(structuredClone(resources.business));
+      this.project = new Project(structuredClone(resources.business), resources.moduleGraph);
     }
   }
 

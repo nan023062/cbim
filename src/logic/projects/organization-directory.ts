@@ -8,7 +8,7 @@ import type { ProjectAccess } from './project-access';
 
 import { ArchitectureUpdate } from './architecture-update';
 
-import type { TeamDescription } from '../../framework/cability/team';
+import { PortableTeamTools, type PortableOrganizationPackage, type TeamDescription } from '../../framework/cability/team';
 
 import { organizationChangeSchema, organizationSnapshotSchema, type OrganizationSnapshot, type OrganizationChange, type OrganizationNode } from './organization-contract';
 
@@ -124,5 +124,66 @@ export class OrganizationDirectory
   public Describe(snapshot: OrganizationSnapshot): TeamDescription['children']
   {
     return describeOrganization(snapshot);
+  }
+
+  /** 导出剥离项目记忆与本机凭据的可移植员工组织包。 */
+  public async ExportPortable(projectId: string, sourceLabel?: string): Promise<PortableOrganizationPackage>
+  {
+    const snapshot = await this.Read(projectId);
+
+    return PortableTeamTools.Export(snapshot.nodes, sourceLabel);
+  }
+
+  /** 将跨项目员工组织包导入当前项目，自动按目标机器默认模型绑定岗位，不携带源项目记忆。 */
+  public async ImportPortable(projectId: string, pkg: PortableOrganizationPackage, replace = false): Promise<OrganizationSnapshot>
+  {
+    const validated = PortableTeamTools.Validate(pkg);
+
+    if (this._writing.has(projectId))
+      throw Error('组织正在保存，请稍后重试');
+
+    this._writing.add(projectId);
+
+    try
+    {
+      const project = await this._projects.Open(projectId);
+
+      const previous = await this.Read(projectId);
+
+      const defaultModel = await this._defaultModel();
+
+      const idMap = new Map<string, string>();
+
+      for (const node of validated.nodes)
+        idMap.set(node.id, 'org:' + crypto.randomUUID());
+
+      const imported: OrganizationNode[] = validated.nodes.map(node => ({
+        id: idMap.get(node.id)!,
+        kind: node.kind,
+        parentId: node.parentId ? idMap.get(node.parentId) ?? null : null,
+        name: node.name,
+        position: node.position,
+        ...(node.kind === 'team' && node.skills.length ? { teamSkills: [...node.skills] } : {}),
+        ...(node.kind === 'agent' ? { configuration: { ...(defaultModel ? { model: defaultModel } : {}), skills: [...node.skills], connectorIds: [...node.connectorIds] } } : {}),
+      }));
+
+      const nodes = replace ? imported : [...structuredClone(previous.nodes), ...imported];
+
+      const result = organizationSnapshotSchema.parse({ revision: previous.revision + 1, nodes });
+
+      const apply = await this._prepare(projectId, result);
+
+      await project.trees.SaveOrganization(result);
+
+      apply();
+
+      this._notify(projectId, `已导入跨项目员工组织（${imported.length} 个节点，仅携带专业能力与技能）`);
+
+      return result;
+    }
+    finally
+    {
+      this._writing.delete(projectId);
+    }
   }
 }

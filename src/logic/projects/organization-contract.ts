@@ -26,3 +26,7 @@ export type OrganizationNode = z.infer<typeof organizationNodeSchema>;
 export type OrganizationSnapshot = z.infer<typeof organizationSnapshotSchema>;
 
 export type OrganizationChange = z.infer<typeof organizationChangeSchema>;
+
+export type { PortableOrganizationNode, PortableOrganizationPackage } from '../../framework/cability/team';
+
+export const portableOrganizationPackageSchema = z.object({ format: z.literal(1), exportedAt: z.string().min(1).max(128), sourceLabel: z.string().max(256).optional(), nodes: z.array(z.object({ id: identity, parentId: identity.nullable(), kind: z.enum(['team', 'agent']), name, position, skills: z.array(z.object({ id: z.string().min(1).max(256), name: z.string().min(1).max(160), logo: z.string().max(132000).optional(), content: z.string().max(64000) }).strict()).max(64), connectorIds: z.array(z.string().min(1).max(128)).max(64), lessons: z.array(z.string().max(2000)).max(64).optional() }).strict()).max(2000) }).strict();

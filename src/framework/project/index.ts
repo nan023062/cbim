@@ -2,7 +2,7 @@
  * 作用定位：一个打开的项目共享定义与资源引用，各 Office 独立拥有成员实例和任务。
  * 设计原因：持久会话身份与运行实例分离。
  */
-import { Project as BusinessTree, type WorkspaceInstanceFactory, type WorkspaceTree } from '../business';
+import { Project as BusinessTree, type ModuleTreeGraph, type WorkspaceInstanceFactory, type WorkspaceTree } from '../business';
 
 import { Organization, AgentInstances } from '../cability/organization';
 
@@ -21,6 +21,8 @@ export interface ProjectResources
   organization: Parameters<Organization['ReplaceChildren']>[0];
 
   business: WorkspaceTree;
+
+  moduleGraph?: ModuleTreeGraph;
 
   references?: ProjectReferences;
 }
@@ -99,7 +101,7 @@ export class ProjectInstance
 
     this.organization.ReplaceChildren(structuredClone(resources.organization));
 
-    this.business = new BusinessTree(structuredClone(resources.business));
+    this.business = new BusinessTree(structuredClone(resources.business), resources.moduleGraph);
 
     this.shared = new ProjectResourceBridge(resources.references);
   }

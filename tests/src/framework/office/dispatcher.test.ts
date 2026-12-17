@@ -1,3 +1,4 @@
+import { CbimRuntime } from '../../../../src/framework/cbim-runtime';
 import { Organization } from '../../../../src/framework/cability/organization';
 import { expect, it, vi } from 'vitest';
 import { AgentRole, runAgentTask, type AgentTaskExecution } from '../../../../src/framework/cability/agent';
@@ -127,4 +128,26 @@ it('任务技能保留岗位技能，并按定义身份合并多个工作区的�
   ]);
   expect(role.effectiveSkills).toHaveLength(1);
   expect(composeTaskSkills(role, [])).toEqual(role.effectiveSkills);
+});
+
+it('运行时冷启动保留模块图，主会话直接派发不能绕过编译回调', async () => {
+  const moduleGraph = { name: 'cold', summary: '', format: 4, architects: [], layers: [], modules: {}, roots: [], pendingProposals: [] };
+  const runtime = new CbimRuntime({ OpenWorktree: async () => ({ ResolveDirectory: async () => '/repo', Release: async () => {} }) }, {
+    projectId: 'cold', organization: [member], moduleGraph,
+    business: { roots: ['app'], nodes: { app: { id: 'app', kind: 'workspace', name: 'App', summary: '', sources: [], children: [] } } },
+  });
+  try {
+    const office = runtime.OpenOffice('cold', 'session');
+    expect(office.project.moduleGraph).toEqual(moduleGraph);
+    const desk = await office.OpenWorkspace('app', '/repo', '.');
+    const execute = vi.fn(async () => 'unverified');
+    const request = { memberId: member.id, workspaceInstanceId: desk.instanceId, goal: '执行' };
+    await office.OpenMainAgent({ parameters: undefined, CreateEngine: async () => ({ session: {}, Close: async () => {} }) }, (_, commands) => {
+      expect(() => commands.DispatchTask(request, execute)).toThrow(/增量编译/);
+      expect(() => commands.SubmitTaskGraph([{ ...request, id: 'b' }], execute)).toThrow(/增量编译/);
+      return () => {};
+    });
+    expect(office.ListTasks()).toEqual([]);
+    expect(execute).not.toHaveBeenCalled();
+  } finally { await runtime.Close(); }
 });

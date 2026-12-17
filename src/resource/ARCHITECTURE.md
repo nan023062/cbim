@@ -52,18 +52,22 @@ class N_7c777722dd25["contracts"] {
   <<module>>
 }
 click N_7c777722dd25 href "contracts.ts"
-class N_7a9ef6f11175["connections"] {
+class N_1669f15a1052["cbim"] {
   <<virtual>>
 }
-click N_7a9ef6f11175 href "connections/ARCHITECTURE.md"
+click N_1669f15a1052 href "cbim/ARCHITECTURE.md"
 N_8ad250db0055 ..> N_7efd1d4e6b97 : 依赖
 N_5895a029e64d ..> N_7efd1d4e6b97 : 依赖
 ```
 
-### 关系组 2：service
+### 关系组 2：connections
 
 ```mermaid
 classDiagram
+class N_7a9ef6f11175["connections"] {
+  <<virtual>>
+}
+click N_7a9ef6f11175 href "connections/ARCHITECTURE.md"
 class N_4266e8d9865a["service"] {
   <<virtual>>
 }
@@ -72,20 +76,14 @@ class N_c2f553d3f354["models"] {
   <<virtual>>
 }
 click N_c2f553d3f354 href "models/ARCHITECTURE.md"
+N_7a9ef6f11175 ..> N_4266e8d9865a : 依赖
 ```
-
-### 跨图协作
-
-按引用方归并目标，保留全部跨图关系；分图只用于阅读，不表示新增模块或依赖边界。
-
-| 引用方 | 关系 | 目标 |
-| --- | --- | --- |
-| [connections](connections/ARCHITECTURE.md)（图 1） | 依赖 | [service](service/ARCHITECTURE.md)（图 2） |
 
 ## 子模块
 
 | 虚拟封装 | 整体职责 |
 | --- | --- |
+| [cbim](cbim/ARCHITECTURE.md) | 直接读写项目目录中与 CBIM 插件（`format: 4`）同源的 `.cbim/` 虚拟程序集模块树存储，并提供宿主侧的增量编译执行器（静态跨模块依赖检查 + 模块级自动 Lint）。 |
 | [connections](connections/ARCHITECTURE.md) | 把资源仓库连接的静态定义、工作区授权和真实读取分开，避免登记连接即获得访问权限。 |
 | [connectors](connectors/ARCHITECTURE.md) | 校验本机连接器包并固定活动版本，按 Office 任务取得连接器会话，在关闭后释放占用。协议及会话原语由框架提供。 |
 | [engines](engines/ARCHITECTURE.md) | 把官方引擎声明接到资源插件管理器，统一安装、活动版本、依赖和运行引用。执行取得固定包及 retain 释放函数，运行期间不重新选择最新版；制品准备通过注入端口完成。 |

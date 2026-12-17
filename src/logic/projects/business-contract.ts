@@ -18,3 +18,9 @@ export const businessChangeSchema = z.discriminatedUnion('action', [z.object({ a
 export type BusinessSnapshot = z.infer<typeof businessSnapshotSchema>;
 
 export type BusinessChange = z.infer<typeof businessChangeSchema>;
+
+export type { CompilationResult, CompileDiagnostic, ModuleCheckSpec, ModuleControlMode, ModuleDependency, ModuleKnowledge, ModuleLayerRule, ModuleNode, ModuleRiskLevel, ModuleTreeGraph, StructureProposalSummary } from '../../framework/business';
+
+export type { CbimModuleProposal } from '../../resource/cbim';
+
+export const cbimModuleProposalSchema = z.object({ action: z.enum(['create', 'update', 'delete']), id: z.string().trim().min(1).max(2048), why: z.string().trim().min(1).max(4000), name: z.string().trim().min(1).max(160).optional(), summary: z.string().trim().max(4000).optional(), kind: z.string().trim().max(64).optional(), layer: z.string().trim().max(64).optional(), group: z.string().trim().max(64).optional(), public: z.array(z.string().trim().min(1).max(512)).max(64).optional(), dependsOn: z.array(z.object({ on: z.string().trim().min(1).max(2048), why: z.string().trim().max(1000) }).strict()).max(128).optional(), mode: z.enum(['strict', 'improve', 'observe', '']).optional(), risk: z.enum(['low', 'medium', 'high', '']).optional(), knowledge: z.object({ duty: z.string().max(8000).optional(), boundary: z.string().max(8000).optional(), intent: z.string().max(8000).optional(), contract: z.string().max(16000).optional(), verify: z.string().max(8000).optional(), deliberate: z.string().max(8000).optional(), standard: z.string().max(8000).optional(), workflow: z.string().max(8000).optional(), decisions: z.string().max(16000).optional(), lessons: z.string().max(16000).optional() }).strict().optional() }).strict();

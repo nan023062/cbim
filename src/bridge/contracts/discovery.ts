@@ -6,14 +6,14 @@ export type { NavigationSnapshot, NavigationChange, NavigationProject, Navigatio
 
 export type { OfficeQueueAction, OfficeQueueSnapshot, OfficeQueueItem } from '../../logic/projects/office-queue-contract';
 
-export type { BusinessSnapshot, BusinessChange } from '../../logic/projects/business-contract';
+export type { BusinessSnapshot, BusinessChange, CbimModuleProposal, CompilationResult, CompileDiagnostic, ModuleCheckSpec, ModuleControlMode, ModuleDependency, ModuleKnowledge, ModuleLayerRule, ModuleNode, ModuleRiskLevel, ModuleTreeGraph, StructureProposalSummary } from '../../logic/projects/business-contract';
 
 /** 新桌面菜单只公开显示字段及原生目录选择操作。 */
 export { SkillCommands } from '../../logic/projects/agent-configuration';
 
 export type { AgentConfiguration, AgentSettingsTarget } from '../../logic/projects/agent-configuration';
 
-export type { OrganizationNode, OrganizationSnapshot, OrganizationChange } from '../../logic/projects/organization-contract';
+export type { OrganizationNode, OrganizationSnapshot, OrganizationChange, PortableOrganizationNode, PortableOrganizationPackage } from '../../logic/projects/organization-contract';
 
 export type DiscoveryPage = 'engines' | 'connectors' | 'talent' | 'templates';
 
@@ -152,7 +152,23 @@ export interface DesktopMenu
 
   Organization(project: string, change?: import('../../logic/projects/organization-contract').OrganizationChange): Promise<import('../../logic/projects/organization-contract').OrganizationSnapshot>;
 
+  OrganizationExport(project: string): Promise<import('../../logic/projects/organization-contract').PortableOrganizationPackage>;
+
+  OrganizationImport(project: string, pkg: import('../../logic/projects/organization-contract').PortableOrganizationPackage, replace?: boolean): Promise<import('../../logic/projects/organization-contract').OrganizationSnapshot>;
+
   BusinessArchitecture(project: string, change?: import('../../logic/projects/business-contract').BusinessChange): Promise<import('../../logic/projects/business-contract').BusinessSnapshot>;
+
+  CbimGraph(project: string): Promise<{ graph: import('../../logic/projects/business-contract').ModuleTreeGraph; hasCbimProject: boolean }>;
+
+  CbimPropose(project: string, proposal: import('../../logic/projects/business-contract').CbimModuleProposal): Promise<{ graph: import('../../logic/projects/business-contract').ModuleTreeGraph; hasCbimProject: boolean }>;
+
+  CbimConfirm(project: string, moduleIds: string[], architectName?: string): Promise<{ graph: import('../../logic/projects/business-contract').ModuleTreeGraph; hasCbimProject: boolean }>;
+
+  CbimReject(project: string, moduleId: string, why: string): Promise<{ graph: import('../../logic/projects/business-contract').ModuleTreeGraph; hasCbimProject: boolean }>;
+
+  CbimCompile(project: string, options?: { changedFiles?: string[]; allowedModules?: string[]; includeSlow?: boolean; gate?: boolean }): Promise<import('../../logic/projects/business-contract').CompilationResult>;
+
+  CbimMigrate(project: string): Promise<{ migrated: string[]; skipped: string[]; graph: import('../../logic/projects/business-contract').ModuleTreeGraph }>;
 
   OfficeApprovals(project: string, session: string): Promise<PendingOfficeApproval[]>;
   DecideOfficeApproval(project: string, session: string, id: string, choice: OfficeApprovalChoice): Promise<void>;

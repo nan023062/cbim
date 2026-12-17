@@ -26,6 +26,8 @@ import { organizationSnapshotSchema, type OrganizationSnapshot, type Organizatio
 
 import { businessSnapshotSchema, type BusinessSnapshot } from './business-contract';
 
+import { CbimProjectStore } from '../../resource/cbim';
+
 export function describeOrganization(snapshot: OrganizationSnapshot): TeamDescription['children']
 {
   const children = (parentId: string | null): TeamDescription['children'] => snapshot.nodes.filter(node => node.parentId === parentId).map(node => node.kind === 'team' ? { id: node.id, kind: 'team', name: node.name, position: node.position, children: children(node.id) } : { id: node.id, agentId: node.id, kind: 'agent', name: node.name, position: node.position, ...node.configuration, model: node.configuration?.model ?? { engine: '', profileId: '', modelId: '' }, available: !!node.configuration?.model, reason: node.configuration?.model ? undefined : '岗位尚未绑定执行配置' });
@@ -103,6 +105,15 @@ export class ProjectTrees
 
   async Business()
   {
+    const loaded = await CbimProjectStore.Load(this.root);
+
+    if (loaded.hasCbimProject)
+    {
+      const nodes = Object.values(loaded.graph.modules).map(mod => ({ id: mod.id, parentId: mod.parentId, name: mod.name, summary: mod.summary, sources: [{ location: mod.id, scope: mod.summary || mod.name }], virtual: mod.children.length > 0 && (mod.fileCount ?? 0) === 0 }));
+
+      return businessSnapshotSchema.parse({ revision: 0, nodes });
+    }
+
     return businessSnapshotSchema.parse(await optional(await this.File('bussinss', 'business.json')));
   }
 
@@ -125,19 +136,17 @@ export class ProjectTrees
   {
     const currentOrg = await optional(await this.File('cability', 'organization.json'));
 
-    const currentBiz = await optional(await this.File('bussinss', 'business.json'));
+    const cbimLoaded = await CbimProjectStore.Load(this.root);
+
+    const currentBiz = cbimLoaded.hasCbimProject ? undefined : await optional(await this.File('bussinss', 'business.json'));
 
     const rawOrg = currentOrg === undefined ? await optional(this.cache.legacyOrganization) : currentOrg;
 
-    const rawBiz = currentBiz === undefined ? await optional(this.cache.legacyBusiness) : currentBiz;
+    const rawBiz = cbimLoaded.hasCbimProject ? undefined : currentBiz === undefined ? await optional(this.cache.legacyBusiness) : currentBiz;
 
-    const resources = await readSeeds(rawOrg === undefined, rawBiz === undefined);
+    const resources = await readSeeds(rawOrg === undefined, !cbimLoaded.hasCbimProject && rawBiz === undefined);
 
     const org = rawOrg === undefined ? initialOrganization(resources) : organizationSnapshotSchema.parse(rawOrg);
-
-    const nodes = Object.values(resources.business.nodes);
-
-    const biz = businessSnapshotSchema.parse(rawBiz === undefined ? { revision: 0, nodes: nodes.map(n => ({ id: n.id, name: n.name, summary: n.summary, virtual: n.virtual ?? false, sources: n.sources, parentId: nodes.find(p => p.children.includes(n.id))?.id ?? null })) } : rawBiz);
 
     const roles = structuredClone(org);
 
@@ -161,6 +170,13 @@ export class ProjectTrees
 
     if (currentOrg === undefined)
       await this.SaveOrganization(org);
+
+    if (cbimLoaded.hasCbimProject)
+      return { ...resources, organization: describeOrganization(roles), business: CbimProjectStore.ToWorkspaceTree(cbimLoaded.graph), moduleGraph: cbimLoaded.graph };
+
+    const nodes = Object.values(resources.business.nodes);
+
+    const biz = businessSnapshotSchema.parse(rawBiz === undefined ? { revision: 0, nodes: nodes.map(n => ({ id: n.id, name: n.name, summary: n.summary, virtual: n.virtual ?? false, sources: n.sources, parentId: nodes.find(p => p.children.includes(n.id))?.id ?? null })) } : rawBiz);
 
     if (currentBiz === undefined)
       await this.SaveBusiness(biz);
